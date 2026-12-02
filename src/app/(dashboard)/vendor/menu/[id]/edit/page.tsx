@@ -80,7 +80,7 @@ export default function EditMenuItemPage() {
       <div>
         <Link
           href="/vendor/menu"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#A85D62]"
+          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand"
         >
           <ArrowLeft size={16} />
           Back to My Menu Items

@@ -15,6 +15,7 @@ import {
 import { useSession } from "@/lib/auth-client";
 import { getMenu, getVendorOrders } from "@/lib/actions/menu";
 import { toast } from "sonner";
+import { getPremiumUserById } from "@/lib/actions/users";
 
 type MenuItem = {
   _id: string;
@@ -39,6 +40,7 @@ export default function VendorPage() {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [subscriptionPlan, setSubscriptionPlan] = useState("free");
 
   const vendorId = session?.user?.id;
 
@@ -47,13 +49,15 @@ export default function VendorPage() {
 
     const fetchDashboardData = async () => {
       try {
-        const [menuData, orderData] = await Promise.all([
+        const [menuData, orderData, premiumData] = await Promise.all([
           getMenu(vendorId),
           getVendorOrders(vendorId),
+          getPremiumUserById(vendorId)
         ]);
 
         setMenuItems(menuData);
         setOrders(orderData);
+        setSubscriptionPlan(premiumData?.subscriptionPlan || "free");
       } catch (error) {
         console.error(error);
         toast.error("Failed to load dashboard data.");
@@ -124,10 +128,10 @@ export default function VendorPage() {
       {/* Welcome */}
       <div>
         <h1 className="text-2xl font-bold text-[#3B292B]">
-          Welcome back!
+          Welcome back, {session.user.name}!
         </h1>
         <p className="mt-1 text-sm text-gray-500">
-          Here's what's happening with your restaurant today.
+          Here&apos;s what&apos;s happening with your restaurant today.
         </p>
       </div>
 
@@ -139,7 +143,7 @@ export default function VendorPage() {
           return (
             <div
               key={stat.title}
-              className="rounded-xl border border-[#E8D5C5] bg-white p-5"
+              className="rounded-xl border border-brand-light bg-white p-5"
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-gray-500">
@@ -147,7 +151,7 @@ export default function VendorPage() {
                 </p>
 
                 <div className="rounded-lg bg-[#F8F1E9] p-2">
-                  <Icon size={20} className="text-[#A85D62]" />
+                  <Icon size={20} className="text-brand" />
                 </div>
               </div>
 
@@ -164,35 +168,54 @@ export default function VendorPage() {
       </div>
 
       {/* Subscription */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl bg-[#81444A] p-6 text-white sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
-          <div className="rounded-lg bg-white/15 p-3">
-            <CreditCard size={24} />
-          </div>
+      
+<div className="flex flex-col justify-between gap-4 rounded-xl bg-brand-dark p-6 text-white sm:flex-row sm:items-center">
+  <div className="flex items-center gap-4">
+    <div className="rounded-lg bg-white/15 p-3">
+      <CreditCard size={24} />
+    </div>
 
-          <div>
-            <p className="text-sm text-white/75">
-              Current Subscription
-            </p>
-            <h2 className="mt-1 text-xl font-semibold">Free Plan</h2>
-            <p className="mt-1 text-sm text-white/75">
-              You are currently using the Free plan.
-            </p>
-          </div>
-        </div>
+    <div>
+      <p className="text-sm text-white/75">
+        Current Subscription
+      </p>
 
-        <Link
-          href="/vendor/subscription"
-          className="inline-flex items-center gap-2 self-start rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#81444A] transition hover:bg-[#F8F1E9] sm:self-center"
-        >
-          View Plans <ArrowRight size={16} />
-        </Link>
+      <div className="flex items-center gap-2 mt-1">
+        <h2 className="text-xl font-semibold">
+          {subscriptionPlan === "premium" ? "Premium Plan" : "Free Plan"}
+        </h2>
+
+        {subscriptionPlan === "premium" && (
+          <span className="rounded-full bg-white/20 px-2 py-1 text-xs">
+            Premium
+          </span>
+        )}
       </div>
+
+      <p className="mt-1 text-sm text-white/75">
+        {subscriptionPlan === "premium"
+          ? "Enjoy unlimited menu items and exclusive benefits."
+          : "You're currently using the Free plan. Upgrade for more benefits."}
+      </p>
+    </div>
+  </div>
+
+  <Link
+    href="/vendor/subscription"
+    className="inline-flex items-center gap-2 self-start rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-brand-dark transition hover:bg-[#F8F1E9] sm:self-center"
+  >
+    {subscriptionPlan === "premium"
+      ? "Manage Subscription"
+      : "Upgrade to Premium"}
+    <ArrowRight size={16} />
+  </Link>
+</div>
+
 
       {/* Recent Orders and Approval Status */}
       <div className="grid gap-6 xl:grid-cols-3">
         {/* Recent Orders */}
-        <section className="rounded-xl border border-[#E8D5C5] bg-white xl:col-span-2">
+        <section className="rounded-xl border border-brand-light bg-white xl:col-span-2">
           <div className="flex items-center justify-between border-b border-[#F0E5DC] p-5">
             <div>
               <h2 className="font-semibold text-[#3B292B]">
@@ -205,7 +228,7 @@ export default function VendorPage() {
 
             <Link
               href="/vendor/orders"
-              className="text-sm font-medium text-[#A85D62] hover:underline"
+              className="text-sm font-medium text-brand hover:underline"
             >
               View all
             </Link>
@@ -229,7 +252,7 @@ export default function VendorPage() {
                       key={order._id}
                       className="border-t border-[#F0E5DC]"
                     >
-                      <td className="whitespace-nowrap px-5 py-4 font-medium text-[#81444A]">
+                      <td className="whitespace-nowrap px-5 py-4 font-medium text-brand-dark">
                         #{order._id.slice(-6).toUpperCase()}
                       </td>
 
@@ -273,7 +296,7 @@ export default function VendorPage() {
         </section>
 
         {/* Menu Approval Status */}
-        <section className="rounded-xl border border-[#E8D5C5] bg-white">
+        <section className="rounded-xl border border-brand-light bg-white">
           <div className="border-b border-[#F0E5DC] p-5">
             <h2 className="font-semibold text-[#3B292B]">
               Menu Approval Status
@@ -308,7 +331,7 @@ export default function VendorPage() {
               ))
             ) : (
               <p className="p-4 text-sm text-gray-500">
-                You haven't added any menu items yet.
+                You haven&apos;t added any menu items yet.
               </p>
             )}
           </div>
@@ -316,7 +339,7 @@ export default function VendorPage() {
           <div className="p-4">
             <Link
               href="/vendor/menu"
-              className="text-sm font-medium text-[#A85D62] hover:underline"
+              className="text-sm font-medium text-brand hover:underline"
             >
               Manage menu items{" "}
               <ArrowRight className="ml-1 inline" size={14} />
@@ -334,11 +357,11 @@ export default function VendorPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <Link
             href="/vendor/menu/new"
-            className="flex items-center justify-between rounded-xl border border-[#E8D5C5] bg-white p-5 transition hover:border-[#A85D62] hover:shadow-sm"
+            className="flex items-center justify-between rounded-xl border border-brand-light bg-white p-5 transition hover:border-brand hover:shadow-sm"
           >
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-[#F8F1E9] p-3">
-                <Plus className="text-[#A85D62]" size={20} />
+                <Plus className="text-brand" size={20} />
               </div>
 
               <div>
@@ -356,11 +379,11 @@ export default function VendorPage() {
 
           <Link
             href="/vendor/orders"
-            className="flex items-center justify-between rounded-xl border border-[#E8D5C5] bg-white p-5 transition hover:border-[#A85D62] hover:shadow-sm"
+            className="flex items-center justify-between rounded-xl border border-brand bg-white p-5 transition hover:brand hover:shadow-sm"
           >
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-[#F8F1E9] p-3">
-                <ShoppingBag className="text-[#A85D62]" size={20} />
+                <ShoppingBag className="text-brand" size={20} />
               </div>
 
               <div>

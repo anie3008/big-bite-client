@@ -6,6 +6,7 @@ import { useSession } from "@/lib/auth-client";
 import { cancelOrder, getCustomerOrders } from "@/lib/actions/menu";
 import { ShoppingBag } from "lucide-react";
 
+
 type Order = {
   _id: string;
   itemName: string;
@@ -120,7 +121,7 @@ useEffect(() => {
     <div className="space-y-6">
       {/* Page heading */}
       <div>
-        <h1 className="text-2xl font-semibold text-[#81444A]">
+        <h1 className="text-2xl font-semibold text-brand-dark">
           My Orders
         </h1>
         <p className="mt-1 text-sm text-gray-500">
@@ -129,15 +130,15 @@ useEffect(() => {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-6 border-b border-[#E8D5C5]">
+      <div className="flex gap-6 border-b border-brand-light">
         {tabs.map((tab) => (
           <button
             key={tab.value}
             onClick={() => setActiveTab(tab.value)}
             className={`pb-3 text-sm font-medium transition-colors ${
               activeTab === tab.value
-                ? "border-b-2 border-[#A85D62] text-[#81444A]"
-                : "text-gray-500 hover:text-[#81444A]"
+                ? "border-b-2 border-brand text-brand-dark"
+                : "text-gray-500 hover:text-brand-dark"
             }`}
           >
             {tab.label}
@@ -151,7 +152,7 @@ useEffect(() => {
           {filteredOrders.map((order) => (
             <div
               key={order._id}
-              className="flex flex-col gap-4 rounded-xl border border-[#E8D5C5] bg-white p-5 sm:flex-row sm:items-center"
+              className="flex flex-col gap-4 rounded-xl border border-brand-light bg-white p-5 sm:flex-row sm:items-center"
             >
               {/* Food image */}
               <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F8F1E9]">
@@ -162,13 +163,13 @@ useEffect(() => {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <ShoppingBag className="text-[#A85D62]" size={28} />
+                  <ShoppingBag className="text-brand" size={28} />
                 )}
               </div>
 
               {/* Order information */}
               <div className="min-w-0 flex-1 space-y-1">
-                <h3 className="font-semibold text-[#81444A]">
+                <h3 className="font-semibold text-brand-dark">
                   {order.itemName}
                 </h3>
 
@@ -212,18 +213,18 @@ useEffect(() => {
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-[#E8D5C5] bg-white px-5 py-12 text-center">
+        <div className="rounded-xl border border-dashed border-brand-light bg-white px-5 py-12 text-center">
           <ShoppingBag
             size={36}
-            className="mx-auto mb-3 text-[#A85D62]"
+            className="mx-auto mb-3 text-brand"
           />
 
-          <h3 className="font-semibold text-[#81444A]">
+          <h3 className="font-semibold text-brand-dark">
             No orders found
           </h3>
 
           <p className="mt-1 text-sm text-gray-500">
-            You don't have any orders in this section yet.
+            You don&apos;t have any orders in this section yet.
           </p>
         </div>
       )}

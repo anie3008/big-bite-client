@@ -11,10 +11,17 @@ export const createMenu = async (data: Record<string, unknown>) => {
         },
         body: JSON.stringify(data),
     });
-    if (!res.ok) {
-        throw new Error("Failed to create menu item");
-    }
-    return res.json()
+    const result = await res.json();
+
+  if (!res.ok) {
+    throw new Error(
+      result.upgradeRequired
+        ? "UPGRADE_REQUIRED"
+        : result.message || "Failed to create menu item"
+    );
+  }
+
+  return result;
 };
 
 export const getMenu = async (vendorId: string) => {
@@ -25,6 +32,18 @@ export const getMenu = async (vendorId: string) => {
 
   if (!res.ok) {
     throw new Error(`Failed to fetch menu: ${res.status}`);
+  }
+
+  return res.json();
+};
+
+export const getAllMenuItems = async () => {
+  const res = await fetch(`${BASE_URL}/menu/all`, {
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch all menu items");
   }
 
   return res.json();
@@ -47,16 +66,6 @@ export const getMenuById = async (id: string) => {
 
   if (!res.ok) {
     throw new Error("Failed to fetch menu item");
-  }
-
-  return res.json();
-};
-
-export const getUserById = async (id: string) => {
-  const res = await fetch(`${BASE_URL}/users/${id}`);
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch vendor");
   }
 
   return res.json();

@@ -17,6 +17,14 @@ export default function Navbar() {
 
   const user = session?.user;
   const role = user?.role;
+  const dashboardLink =
+  role === "admin"
+    ? "/admin"
+    : role === "vendor"
+      ? "/vendor"
+      : role === "customer"
+        ? "/customer"
+        : null;
 
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
@@ -84,18 +92,21 @@ export default function Navbar() {
 
   <div className="text-right">
     <p className="text-sm font-semibold">{user.name}</p>
-    <p className="text-xs capitalize text-muted-foreground">{role}</p>
+
+    {dashboardLink ? (
+      <Link
+        href={dashboardLink}
+        className="text-xs capitalize text-muted-foreground hover:text-brand"
+      >
+        {role}
+      </Link>
+    ) : (
+      <p className="text-xs capitalize text-muted-foreground">
+        {role}
+      </p>
+    )}
   </div>
 </div>
-
-              {role === "vendor" && (
-                <Link
-                  href="/vendor"
-                  className="font-medium hover:text-brand"
-                >
-                  Dashboard
-                </Link>
-              )}
 
               <button
                 onClick={handleSignOut}
@@ -165,21 +176,21 @@ export default function Navbar() {
   )}
 
   <div>
-    <p className="font-semibold">{user.name}</p>
-    <p className="text-xs capitalize text-muted-foreground">
-      {role}
-    </p>
+    {dashboardLink ? (
+  <Link
+    href={dashboardLink}
+    onClick={() => setIsMenuOpen(false)}
+    className="text-xs capitalize text-muted-foreground hover:text-brand"
+  >
+    {role}
+  </Link>
+) : (
+  <p className="text-xs capitalize text-muted-foreground">
+    {role}
+  </p>
+)}
   </div>
 </div>
-
-              {role === "vendor" && (
-                <Link
-                  href="/vendor"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Dashboard
-                </Link>
-              )}
 
               <button
                 onClick={handleSignOut}

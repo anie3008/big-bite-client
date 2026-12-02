@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { MapPin, Store } from "lucide-react";
 import {
   getMenuById,
-  getUserById,
 } from "@/lib/actions/menu";
+import {
+  getUserById,
+} from "@/lib/actions/users";
 import { OrderNowButton } from "@/components/order/order-now-button";
 
 type Props = {
@@ -122,7 +124,6 @@ export default async function FoodDetailsPage({ params }: Props) {
             </div>
           )}
 
-          {/* Ordering section will connect to the cart feature */}
           {/* Ordering Section */}
 <div className="mt-8 border-t border-[#E8D5C5] pt-6">
   <p className="text-sm text-gray-500">

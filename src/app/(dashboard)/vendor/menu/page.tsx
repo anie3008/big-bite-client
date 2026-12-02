@@ -7,6 +7,7 @@ import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import { MenuItemCard } from "@/components/vendor/menu-item-card";
 import { getMenu, deleteMenu } from "@/lib/actions/menu";
+import { authClient } from "@/lib/auth-client";
 
 type MenuItem = {
   _id: string;
@@ -23,10 +24,19 @@ type MenuItem = {
 export default function VendorMenuPage() {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const { data: session, isPending } = authClient.useSession();
+
+  useEffect(() => {
+  if (isPending) return;
 
   const fetchMenu = async () => {
+    if (!session?.user?.id) {
+      setLoading(false);
+      return;
+    }
+
     try {
-      const data = await getMenu();
+      const data = await getMenu(session.user.id);
       setMenuItems(data);
     } catch (error) {
       console.error(error);
@@ -36,9 +46,8 @@ export default function VendorMenuPage() {
     }
   };
 
-  useEffect(() => {
-    fetchMenu();
-  }, []);
+  fetchMenu();
+}, [session, isPending]);
 
   const handleDelete = async (id: string) => {
     const confirmed = window.confirm(

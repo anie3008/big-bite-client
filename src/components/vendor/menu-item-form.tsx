@@ -4,7 +4,6 @@
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
-import Image from "next/image";
 import { useSession } from "@/lib/auth-client";
 
 export type MenuFormData = {
@@ -197,18 +196,26 @@ export function MenuItemForm({
       }
     } catch (error) {
       console.error(error);
-      toast.error("Something went wrong. Please try again.");
+        if (
+    error instanceof Error &&
+    error.message === "UPGRADE_REQUIRED"
+  ) {
+    return;
+  }
+
+  toast.error("Something went wrong. Please try again.");
+
     }
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-xl border border-[#E8D5C5] bg-white p-6 sm:p-8"
+      className="space-y-6 rounded-xl border border-brand-light bg-white p-6 sm:p-8"
     >
       <section className="space-y-5">
         <div>
-          <h2 className="font-semibold text-[#81444A]">
+          <h2 className="font-semibold text-brand-dark">
             Basic Information
           </h2>
           <p className="mt-1 text-xs text-gray-500">
@@ -273,11 +280,11 @@ export function MenuItemForm({
 
       <section className="space-y-5">
         <div>
-          <h2 className="font-semibold text-[#81444A]">
+          <h2 className="font-semibold text-brand-dark">
             Price & Location
           </h2>
           <p className="mt-1 text-xs text-gray-500">
-            Set your item's price and where it is available.
+            Set your item&apos;s price and where it is available.
           </p>
         </div>
 
@@ -334,7 +341,7 @@ export function MenuItemForm({
       <div className="border-t border-[#F0E5DC]" />
 
       <section>
-        <h2 className="font-semibold text-[#81444A]">
+        <h2 className="font-semibold text-brand-dark">
           Food Images
         </h2>
         <p className="mb-4 mt-1 text-xs text-gray-500">
@@ -345,7 +352,7 @@ export function MenuItemForm({
           {imageItems.length > 0 && (
             <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {imageItems.map((image) => (
-                <div key={image.id} className="relative">
+                <div key={image.id} className="relative" >
                   <img
                     src={image.preview}
                     width={400}
@@ -379,7 +386,7 @@ export function MenuItemForm({
 
           <label
             htmlFor="images"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#F8F1E9] px-4 py-3 text-sm font-medium text-[#81444A] hover:bg-[#E8D5C5]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#F8F1E9] px-4 py-3 text-sm font-medium text-brand-dark hover:bg-brand-light"
           >
             <ImagePlus size={18} />
             Add Images
@@ -390,7 +397,7 @@ export function MenuItemForm({
           </p>
 
           {uploading && (
-            <p className="mt-2 text-sm text-[#A85D62]">
+            <p className="mt-2 text-sm text-brand">
               Uploading images...
             </p>
           )}
@@ -399,7 +406,7 @@ export function MenuItemForm({
 
       {!initialData && (
         <div className="rounded-lg bg-[#F8F1E9] p-4">
-          <p className="text-sm font-semibold text-[#81444A]">
+          <p className="text-sm font-semibold text-brand-dark">
             Admin Approval Required
           </p>
           <p className="mt-1 text-sm text-gray-600">
@@ -427,7 +434,7 @@ export function MenuItemForm({
               }))
             );
           }}
-          className="rounded-lg border border-[#E8D5C5] px-5 py-3 text-sm font-medium text-gray-600 hover:bg-[#FCF9F6]"
+          className="rounded-lg border border-brand-light px-5 py-3 text-sm font-medium text-gray-600 hover:bg-[#FCF9F6]"
         >
           Clear Form
         </button>
@@ -435,7 +442,7 @@ export function MenuItemForm({
         <button
           type="submit"
           disabled={uploading}
-          className="rounded-lg bg-[#A85D62] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#81444A] disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitLabel}
         </button>

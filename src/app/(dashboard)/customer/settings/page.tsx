@@ -155,7 +155,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="profileImage"
-                className="inline-block cursor-pointer rounded-lg border border-[#A85D62] px-4 py-2 text-sm font-medium text-[#A85D62] transition hover:bg-[#A85D62] hover:text-white"
+                className="inline-block cursor-pointer rounded-lg border border-[#A85D62] px-4 py-2 text-sm font-medium text-[#A85D62] transition hover:bg-brand hover:text-white"
               >
                 Choose Picture
               </label>
@@ -185,7 +185,7 @@ export default function SettingsPage() {
             name="name"
             defaultValue={user.name}
             required
-            className="w-full rounded-lg border border-[#E8D5C5] px-4 py-2.5 text-sm outline-none focus:border-[#A85D62]"
+            className="w-full rounded-lg border border-brand-light px-4 py-2.5 text-sm outline-none focus:border-brand"
           />
         </div>
 
@@ -198,7 +198,7 @@ export default function SettingsPage() {
             type="email"
             value={user.email}
             disabled
-            className="w-full rounded-lg border border-[#E8D5C5] bg-gray-50 px-4 py-2.5 text-sm text-gray-500"
+            className="w-full rounded-lg border border-brand-light bg-gray-50 px-4 py-2.5 text-sm text-gray-500"
           />
         </div>
 
@@ -207,7 +207,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-[#A85D62] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#81444A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
             {uploading
               ? "Uploading Picture..."
