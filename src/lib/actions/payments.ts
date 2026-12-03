@@ -20,3 +20,13 @@ export const subscriptionVerify = async (sessionId: string) => {
     throw new Error("Backend returned HTML or invalid JSON instead of JSON.");
   }
 }
+
+// export const getAllTransactions = async () => {
+//   const response = await fetch(`${BASE_URL}/payments`);
+
+//   if (!response.ok) {
+//     throw new Error("Failed to fetch transactions");
+//   }
+
+//   return response.json();
+// };
