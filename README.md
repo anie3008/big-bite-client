@@ -1,4 +1,4 @@
-<!-- # 🍕 BigBite — Pizza Ordering & Delivery Platform
+# 🍕 BigBite — Pizza Ordering & Delivery Platform
 
 BigBite is a pizza ordering and delivery platform that connects customers with local pizza restaurants. Customers can explore food menus, place orders, and track their order progress, while vendors can manage their restaurants, menu items, and customer orders through a dedicated dashboard.
 
@@ -177,4 +177,4 @@ BigBite is a portfolio project built to demonstrate full-stack web development s
 
 ---
 
-**Built with ❤️ for pizza lovers — BigBite 🍕** -->
+**Built with ❤️ for pizza lovers — BigBite 🍕**
