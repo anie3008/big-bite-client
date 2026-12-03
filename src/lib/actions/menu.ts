@@ -1,18 +1,40 @@
+import { authClient } from "../auth-client";
+
 
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
+const protectedMutation = async (
+  api: string,
+  method: string,
+  data?: unknown
+) => {
+  const { data: sessionData } = await authClient.getSession();
+
+  const token = sessionData?.session?.token;
+
+  if (!token) {
+    throw new Error("Please log in first.");
+  }
+
+  const res = await fetch(api, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    ...(data !== undefined && {
+      body: JSON.stringify(data),
+    }),
+  });
+
+  return res;
+};
 
 export const createMenu = async (data: Record<string, unknown>) => {
-    const res = await fetch(`${BASE_URL}/menu`, {
-        method: "POST",
-        headers: {
-            'content-type': 'application/json'
-        },
-        body: JSON.stringify(data),
-    });
-    const result = await res.json();
-
+const api = `${BASE_URL}/menu`;
+const res = await protectedMutation(api, "POST",data) ;
+ const result = await res.json();
   if (!res.ok) {
     throw new Error(
       result.upgradeRequired
@@ -21,7 +43,7 @@ export const createMenu = async (data: Record<string, unknown>) => {
     );
   }
 
-  return result;
+  return result
 };
 
 export const getMenu = async (vendorId: string) => {
@@ -38,8 +60,14 @@ export const getMenu = async (vendorId: string) => {
 };
 
 export const getAllMenuItems = async () => {
+  const { data } = await authClient.getSession();
+
+  const token = data?.session?.token;
   const res = await fetch(`${BASE_URL}/menu/all`, {
     cache: "no-store",
+     headers: {
+        Authorization: `Bearer ${token}`,
+      },
   });
 
   if (!res.ok) {
@@ -116,10 +144,22 @@ export const createOrder = async (data: Record<string, unknown>) => {
 
 
 export const getCustomerOrders = async (customerId: string) => {
+const { data } = await authClient.getSession();
+
+  const token = data?.session?.token;
+
+  if (!token) {
+    throw new Error("Please log in first.");
+  }
+
+
   const res = await fetch(
     `${BASE_URL}/orders?customerId=${encodeURIComponent(customerId)}`,
     {
       cache: "no-store",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     }
   );
 
@@ -129,10 +169,9 @@ export const getCustomerOrders = async (customerId: string) => {
 
   return res.json();
 };
-export const cancelOrder = async (orderId: string) => {
-  const res = await fetch(`${BASE_URL}/orders/${orderId}/cancel`, {
-    method: "PATCH",
-  });
+
+export const cancelOrder = async (orderId: string) => {const api = `${BASE_URL}/orders/${orderId}/cancel`;
+const res = await protectedMutation(api, "PATCH") ;
 
   if (!res.ok) {
     throw new Error("Failed to cancel order");
@@ -142,9 +181,20 @@ export const cancelOrder = async (orderId: string) => {
 };
 
 export const getVendorOrders = async (vendorId: string) => {
+  const { data } = await authClient.getSession();
+
+  const token = data?.session?.token;
+
+  if (!token) {
+    throw new Error("Please log in first.");
+  }
   const res = await fetch(
     `${BASE_URL}/orders?vendorId=${encodeURIComponent(vendorId)}`,
-    { cache: "no-store" }
+    { cache: "no-store",
+       headers: {
+        Authorization: `Bearer ${token}`,
+      },
+     }
   );
 
   if (!res.ok) {

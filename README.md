@@ -1,4 +1,4 @@
-# 🍕 BigBite — Pizza Ordering & Delivery Platform
+<!-- # 🍕 BigBite — Pizza Ordering & Delivery Platform
 
 BigBite is a pizza ordering and delivery platform that connects customers with local pizza restaurants. Customers can explore food menus, place orders, and track their order progress, while vendors can manage their restaurants, menu items, and customer orders through a dedicated dashboard.
 
@@ -92,13 +92,10 @@ The platform also includes an admin dashboard for managing users, approving vend
 - `mongodb`
 - `stripe`
 
-> Note: This is the package list based on the technologies used in the project. Check the client and server `package.json` files for the complete and exact dependency list.
-
 ## 📁 Project Structure
 
 BigBite uses separate repositories for the frontend and backend.
 
-```text
 BigBite/
 ├── bigbite-client/
 │   ├── app/
@@ -109,65 +106,18 @@ BigBite/
 │   └── ...
 │
 └── bigbite-server/
-    ├── routes/
-    ├── middleware/
-    ├── config/
-    ├── server.js
+    ├── index.js
     ├── package.json
     └── ...
 ```
 
-The actual folder structure may vary depending on the final implementation.
 
-## ⚙️ Installation & Setup
 
-### Prerequisites
+### Configure environment variables
 
-Make sure you have installed:
 
-- Node.js (LTS recommended)
-- npm
-- MongoDB Atlas account or a local MongoDB instance
-- Stripe account for subscription testing
-- Git
 
-### 1. Clone the repositories
-
-Clone the frontend repository:
-
-```bash
-git clone YOUR_CLIENT_REPOSITORY_URL
-cd bigbite-client
-```
-
-Clone the backend repository in a separate terminal:
-
-```bash
-git clone YOUR_SERVER_REPOSITORY_URL
-cd bigbite-server
-```
-
-### 2. Install dependencies
-
-For the frontend:
-
-```bash
-npm install
-```
-
-For the backend:
-
-```bash
-npm install
-```
-
-### 3. Configure environment variables
-
-Create a `.env.local` file in the frontend project and a `.env` file in the backend project.
-
-Add the required environment variables using the names configured in your application.
-
-**Frontend — `.env.local`**
+**Frontend — `.env`**
 
 ```env
 NEXT_PUBLIC_API_BASE_URL=http://localhost:5000
@@ -182,61 +132,14 @@ MONGODB_URI=your_mongodb_connection_string
 STRIPE_SECRET_KEY=your_stripe_secret_key
 ```
 
-Additional authentication and Stripe webhook variables may be required depending on your final configuration.
-
-**Important:** Never commit `.env` or `.env.local` files to GitHub. Keep secret keys private and configure production environment variables in your hosting provider.
-
-## 🚀 Running Locally
-
-### Start the backend
-
-Navigate to the backend directory:
-
-```bash
-cd bigbite-server
-npm install
-```
-
-Run the backend using the development script configured in its `package.json`.
-
-For example, if the project uses a `dev` script:
-
-```bash
-npm run dev
-```
-
-The backend API should be available at:
-
-```text
-http://localhost:5000
-```
-
-### Start the frontend
-
-Open another terminal:
-
-```bash
-cd bigbite-client
-npm install
-npm run dev
-```
-
-Open your browser and visit:
-
-```text
-http://localhost:3000
-```
-
-BigBite should now be running locally.
-
 ## 🌐 Live Demo
 
-**Live Website:** YOUR_LIVE_WEBSITE_URL
+**Live Website:** https://big-bite-client.vercel.app
 
 ## 📂 Repositories
 
-- **Frontend Repository:** YOUR_CLIENT_REPOSITORY_URL
-- **Backend Repository:** YOUR_SERVER_REPOSITORY_URL
+- **Frontend Repository:** https://github.com/anie3008/big-bite-client
+- **Backend Repository:** https://github.com/anie3008/big-bite-server
 
 ## 🔐 Environment Variables Reference
 
@@ -248,7 +151,6 @@ BigBite should now be running locally.
 | `MONGODB_URI` | MongoDB connection string |
 | `STRIPE_SECRET_KEY` | Stripe server-side secret key |
 
-Add any other variables required by your actual authentication, image upload, and Stripe webhook configuration.
 
 ## 💳 Payment Integration
 
@@ -261,8 +163,6 @@ The subscription flow:
 3. Vendor is redirected to Stripe Checkout.
 4. Stripe processes the test or live subscription payment.
 5. Payment is verified before the vendor's subscription is activated.
-
-For local development, use Stripe test mode and never expose secret keys in frontend code.
 
 ## 🎨 Brand Identity
 
@@ -277,4 +177,4 @@ BigBite is a portfolio project built to demonstrate full-stack web development s
 
 ---
 
-<!-- **Built with ❤️ for pizza lovers — BigBite 🍕** -->
+**Built with ❤️ for pizza lovers — BigBite 🍕** -->

@@ -1,6 +1,8 @@
 
 import Banner from "@/components/home/Banner";
+import ComboDeals from "@/components/home/ComboDeals";
 import FeaturedMenu from "@/components/home/FeaturedMenu";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 import { FoodCard } from "@/components/menu/food-card";
 import { getAvailableMenu } from "@/lib/actions/menu";
 import { motion } from "motion/react";
@@ -47,6 +49,8 @@ export default async function Home() {
           </p>
         )}
       </section>
+      <WhyChooseUs />
+<ComboDeals />
     </>
   );
 }

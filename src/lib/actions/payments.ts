@@ -21,12 +21,12 @@ export const subscriptionVerify = async (sessionId: string) => {
   }
 }
 
-// export const getAllTransactions = async () => {
-//   const response = await fetch(`${BASE_URL}/payments`);
+export const getAllTransactions = async () => {
+  const response = await fetch(`${BASE_URL}/payments`);
 
-//   if (!response.ok) {
-//     throw new Error("Failed to fetch transactions");
-//   }
+  if (!response.ok) {
+    throw new Error("Failed to fetch transactions");
+  }
 
-//   return response.json();
-// };
+  return response.json();
+};

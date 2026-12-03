@@ -1,6 +1,5 @@
 
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { getMenuById } from "@/lib/actions/menu";
 import { CheckoutForm } from "./checkout-form";
 
