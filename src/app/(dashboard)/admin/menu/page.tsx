@@ -1,5 +1,6 @@
 import { getAllMenuItems } from "@/lib/actions/menu";
 import { getAllUsers } from "@/lib/actions/users";
+import { getToken } from "@/lib/core/server";
 import MenuActions from "./MenuActions";
 
 type MenuItem = {
@@ -22,9 +23,11 @@ const ManageMenuPage = async () => {
   let menuItems: MenuItem[] = [];
 let users: Vendor[] = [];
 
+const token = await getToken();
+
 try {
   const [menuData, userData] = await Promise.all([
-    getAllMenuItems(),
+    getAllMenuItems(token),
     getAllUsers(),
   ]);
 

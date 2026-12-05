@@ -1,10 +1,10 @@
 import { betterAuth } from "better-auth";
-import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { admin } from "better-auth/plugins"
+import { getMongoClient, getMongoDb } from "./mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
-const db = client.db("bigbitedb");
+const client = getMongoClient();
+const db = getMongoDb();
 
 export const auth = betterAuth({
   //...

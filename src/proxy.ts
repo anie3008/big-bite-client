@@ -1,17 +1,20 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { ensureMongoConnection } from "@/lib/mongodb";
 
 export async function proxy(request: NextRequest) {
+  await ensureMongoConnection();
+
   const session = await auth.api.getSession({
     headers: request.headers,
   });
 
   const { pathname } = request.nextUrl;
 
-  // No session: redirect to login
+  // No session: redirect to sign in
   if (!session?.user) {
-    const loginUrl = new URL("/login", request.url);
+    const loginUrl = new URL("/sign-in", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
   }

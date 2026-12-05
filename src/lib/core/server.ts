@@ -1,9 +1,11 @@
 import { headers } from "next/headers";
 import { auth } from "../auth";
+import { ensureMongoConnection } from "../mongodb";
 import { redirect } from "next/navigation";
 import "server-only";
 
 export const getSession = async() =>{ 
+    await ensureMongoConnection();
     const session = await auth.api.getSession({
         headers: await headers()
     })
@@ -45,7 +47,7 @@ export const requireRole = async (role:string) => {
     const session = await getSession()
 
       if (!session?.user) {
-    redirect("/login");
+    redirect("/sign-in");
   }
     if(session?.user.role !==role){
         redirect('/unauthorized')

@@ -59,14 +59,18 @@ export const getMenu = async (vendorId: string) => {
   return res.json();
 };
 
-export const getAllMenuItems = async () => {
-  const { data } = await authClient.getSession();
+export const getAllMenuItems = async (token?: string) => {
+  let authToken = token;
 
-  const token = data?.session?.token;
+  if (!authToken) {
+    const { data } = await authClient.getSession();
+    authToken = data?.session?.token;
+  }
+
   const res = await fetch(`${BASE_URL}/menu/all`, {
     cache: "no-store",
      headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${authToken}`,
       },
   });
 

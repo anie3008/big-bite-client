@@ -2,14 +2,18 @@ import { authClient } from "../auth-client";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
 
-export const getUserById = async (id: string) => {  const { data } = await authClient.getSession();
+export const getUserById = async (id: string, token?: string) => {
+  let authToken = token;
 
-  const token = data?.session?.token;
+  if (!authToken) {
+    const { data } = await authClient.getSession();
+    authToken = data?.session?.token;
+  }
 
   const res = await fetch(`${BASE_URL}/users/${id}`,
     {
        headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${authToken}`,
       },
      }
   );

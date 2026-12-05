@@ -8,6 +8,7 @@ import {
 
 import { getAllUsers } from "@/lib/actions/users";
 import { getAllMenuItems } from "@/lib/actions/menu";
+import { getToken } from "@/lib/core/server";
 
 type User = {
   _id: string;
@@ -28,10 +29,12 @@ const AdminPage = async () => {
   let menuItems: MenuItem[] = [];
   let hasError = false;
 
+  const token = await getToken();
+
   try {
     const [userData, menuData] = await Promise.all([
       getAllUsers(),
-      getAllMenuItems(),
+      getAllMenuItems(token),
     ]);
 
     users = userData;

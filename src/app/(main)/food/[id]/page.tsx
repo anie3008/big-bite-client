@@ -8,6 +8,7 @@ import {
 import {
   getUserById,
 } from "@/lib/actions/users";
+import { getToken } from "@/lib/core/server";
 import { OrderNowButton } from "@/components/order/order-now-button";
 
 type Props = {
@@ -32,8 +33,10 @@ export default async function FoodDetailsPage({ params }: Props) {
   let vendor = null;
 
   if (item.vendorId) {
+    const token = await getToken();
+
     try {
-      vendor = await getUserById(item.vendorId);
+      vendor = await getUserById(item.vendorId, token);
     } catch {
       vendor = null;
     }
