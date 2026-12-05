@@ -131,13 +131,7 @@ export const deleteMenu = async (id: string) => {
 };
 
 export const createOrder = async (data: Record<string, unknown>) => {
-  const res = await fetch(`${BASE_URL}/orders`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
+  const res = await protectedMutation(`${BASE_URL}/orders`, "POST", data);
 
   if (!res.ok) {
     throw new Error("Failed to place order");
